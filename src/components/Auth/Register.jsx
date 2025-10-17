@@ -21,11 +21,30 @@ const Register = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit =async (e) => {
     e.preventDefault();
-    // You can add real registration logic here
-    login({ username: form.name });
-    navigate("/");
+    try {
+      const res = await fetch("http://localhost:8000/api/v1/create-user", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(form),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.message || "Failed to create user");
+      }
+
+      // 🔐 Example: Save token or login info
+      login({ username: form.name }); // you can modify this if backend returns user/token
+      navigate("/verify-user");
+    } catch (error) {
+      alert("Error: " + error.message);
+      console.error("Registration error:", error);
+    }
   };
 
   return (

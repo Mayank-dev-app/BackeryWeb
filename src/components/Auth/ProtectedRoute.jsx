@@ -8,20 +8,22 @@ const ProtectedRoute = ({ children }) => {
   const [showAlert, setShowAlert] = useState(false);
   const [redirect, setRedirect] = useState(false);
 
+  const token = localStorage.getItem("authToken");
+
   useEffect(() => {
-    if (!isAuthenticated) {
+    if (!token) {
       setShowAlert(true);
       setTimeout(() => {
         setRedirect(true);
       }, 2000); // wait 2 seconds before redirect
     }
-  }, [isAuthenticated]);
+  }, [ token]);
 
-  if (redirect) {
+   if (redirect) {
     return <Navigate to="/login" replace state={{ from: location }} />;
   }
 
-  if (!isAuthenticated && showAlert) {
+ if ( !token && showAlert) {
     return (
       <div className="relative">
         <div className="fixed inset-0 backdrop-blur-sm bg-black/20 z-40" />
@@ -33,7 +35,6 @@ const ProtectedRoute = ({ children }) => {
             <p className="text-pink-600">Please login to access this page.</p>
           </div>
         </div>
-        {/* Still rendering children behind the blur */}
         <div className="pointer-events-none select-none blur-sm">
           {children}
         </div>

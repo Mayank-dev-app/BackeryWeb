@@ -13,6 +13,7 @@ import ForgotPassword from "./components/Auth/ForgetPassword";
 import AdminLayout from "./AdminPannel";
 import AdminDashboard from "./components/Auth/AdminDashboard";
 import AdminProducts from "./components/Admin/AdminProduct";
+import VerifyForm from "./components/Auth/Verfy";
 
 
 function App() {
@@ -33,14 +34,17 @@ function App() {
       <Routes>
         {/* Public + Protected Routes with Footer */}
         <Route path="/" element={<WithFooterLayout><Home /></WithFooterLayout>} />
-        <Route path="/menu" element={<ProtectedRoute><WithFooterLayout><Menu /></WithFooterLayout></ProtectedRoute>} />
+        {/* <Route path="/menu" element={<ProtectedRoute><WithFooterLayout><Menu /></WithFooterLayout></ProtectedRoute>} />
         <Route path="/about" element={<ProtectedRoute><WithFooterLayout><About /></WithFooterLayout></ProtectedRoute>} />
-        <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
+        <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} /> */}
+        <Route path="/menu" element={<WithFooterLayout><Menu /></WithFooterLayout>} />
+        <Route path="/about" element={<WithFooterLayout><About /></WithFooterLayout>} />
+        <Route path="/cart" element={<WithFooterLayout><Cart /></WithFooterLayout>} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
-
+        <Route path ='/verify-user' element= {<VerifyForm />} />
         {/* Admin Routes (Nested) */}
         <Route
           path="/admin"

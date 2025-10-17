@@ -2,13 +2,13 @@ import { useState } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { motion } from "framer-motion";
-import { Lock, User, LogIn } from "lucide-react";
+import { Lock, User, LogIn, EqualApproximatelyIcon } from "lucide-react";
 
 const Login = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [formData, setFormData] = useState({ username: "", password: "" });
+  const [formData, setFormData] = useState({ email: "", password: "" });
 
   const handleChange = (e) => {
     setFormData((prev) => ({
@@ -17,24 +17,62 @@ const Login = () => {
     }));
   };
 
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  const { email, password } = formData;
+
+  try {
+    const res = await fetch("http://localhost:8000/api/v1/signIn", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email, password }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.message || "Login failed");
+    }
+
+    // Save token in localStorage
+    const { token, user } = data;
+    localStorage.setItem("authToken", token);
+
+    // Save user in auth context
+    login({ ...user, token });
+
+    // Navigate to previous route or home
+    const from = location.state?.from?.pathname || "/";
+    navigate(from, { replace: true });
+
+  } catch (error) {
+    alert("Error " + error.message);
+    console.error("Login error:", error);
+  }
+};
+
+/*
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const { username, password } = formData;
+    const { email, password } = formData;
 
     // Admin login check
-    if (username === "admin@bakery.com" && password === "admin123") {
+    if (email === "admin@bakery.com" && password === "admin123") {
       login({ username, role: "admin" });
       navigate("/admin", { replace: true });
     }
     // Regular user
-    else if (username && password) {
+    else if (email && password) {
       login({ username, role: "user" });
       const from = location.state?.from?.pathname || "/";
       navigate(from, { replace: true });
     }
   };
-
+*/
   return (
     <div className="flex items-center justify-center min-h-screen bg-pink-50 px-4">
       <motion.div
@@ -59,12 +97,12 @@ const Login = () => {
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <label className="text-sm text-pink-700 font-medium flex items-center gap-2 mb-1">
-              <User size={18} /> Username
+              <User size={18} /> email
             </label>
             <input
-              type="text"
-              name="username"
-              value={formData.username}
+              type="email"
+              name="Email"
+              value={formData.email}
               onChange={handleChange}
               className="w-full px-4 py-2 border border-pink-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-300 text-pink-800"
               placeholder="Enter username"
