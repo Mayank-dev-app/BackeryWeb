@@ -1,6 +1,7 @@
 ### OVERVIEW
 This project is a Bakery Management Web Application built using React.js for the frontend.
 It allows users to browse bakery items, add them to the cart, and place orders, while the admin can manage products, view orders, and handle inventory.
+https://backery-web.netlify.app/
 
 ## Images
 
